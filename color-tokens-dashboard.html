@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Heart DS - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ============================================
+           CARBON DESIGN SYSTEM THEME - DARK (Default)
+        ============================================ */
+        :root, [data-theme="dark"] {
+            /* Gray scale - Carbon g100 */
+            --cds-background: #161616;
+            --cds-background-hover: #252525;
+            --cds-background-active: #393939;
+            --cds-background-selected: #262626;
+            --cds-layer-01: #262626;
+            --cds-layer-02: #393939;
+            --cds-layer-hover: #353535;
+            --cds-layer-active: #525252;
+            --cds-border-subtle: #393939;
+            --cds-border-strong: #6f6f6f;
+
+            /* Text colors */
+            --cds-text-primary: #f4f4f4;
+            --cds-text-secondary: #c6c6c6;
+            --cds-text-placeholder: #6f6f6f;
+            --cds-text-helper: #8d8d8d;
+            --cds-text-on-color: #ffffff;
+            --cds-text-inverse: #161616;
+
+            /* Interactive colors */
+            --cds-interactive: #00bbcb;
+            --cds-interactive-hover: #1cc5d1;
+            --cds-interactive-active: #00abb9;
+            --cds-focus: #ffffff;
+            --cds-link-primary: #00bbcb;
+            --cds-link-secondary: #49cfd8;
+
+            /* Support colors */
+            --cds-support-error: #fa4d56;
+            --cds-support-success: #42be65;
+            --cds-support-warning: #f1c21b;
+            --cds-support-info: #00bbcb;
+
+            /* Button colors */
+            --cds-button-primary: #00bbcb;
+            --cds-button-primary-hover: #00abb9;
+            --cds-button-secondary: #6f6f6f;
+            --cds-button-tertiary: #ffffff;
+
+            /* Code block colors */
+            --cds-code-background: #262626;
+            --cds-code-header: #393939;
+            --cds-code-border: #525252;
+        }
+
+        /* ============================================
+           CARBON DESIGN SYSTEM THEME - LIGHT
+        ============================================ */
+        [data-theme="light"] {
+            /* Gray scale - Carbon White */
+            --cds-background: #ffffff;
+            --cds-background-hover: #e8e8e8;
+            --cds-background-active: #c6c6c6;
+            --cds-background-selected: #e0e0e0;
+            --cds-layer-01: #f4f4f4;
+            --cds-layer-02: #e0e0e0;
+            --cds-layer-hover: #e8e8e8;
+            --cds-layer-active: #c6c6c6;
+            --cds-border-subtle: #e0e0e0;
+            --cds-border-strong: #8d8d8d;
+
+            /* Text colors */
+            --cds-text-primary: #161616;
+            --cds-text-secondary: #525252;
+            --cds-text-placeholder: #a8a8a8;
+            --cds-text-helper: #6f6f6f;
+            --cds-text-on-color: #ffffff;
+            --cds-text-inverse: #ffffff;
+
+            /* Interactive colors */
+            --cds-interactive: #00838f;
+            --cds-interactive-hover: #006670;
+            --cds-interactive-active: #004d54;
+            --cds-focus: #0f62fe;
+            --cds-link-primary: #00838f;
+            --cds-link-secondary: #005661;
+
+            /* Support colors */
+            --cds-support-error: #da1e28;
+            --cds-support-success: #198038;
+            --cds-support-warning: #f1c21b;
+            --cds-support-info: #00838f;
+
+            /* Button colors */
+            --cds-button-primary: #00838f;
+            --cds-button-primary-hover: #006670;
+            --cds-button-secondary: #393939;
+            --cds-button-tertiary: #161616;
+
+            /* Code block colors */
+            --cds-code-background: #f4f4f4;
+            --cds-code-header: #e0e0e0;
+            --cds-code-border: #c6c6c6;
+        }
+
+        /* ============================================
+           RAMADAN THEME - Night Sky with Gold Accents
+           Inspired by crescent moon, stars & spirituality
+        ============================================ */
+        [data-theme="ramadan"] {
+            /* Deep purple/navy night sky */
+            --cds-background: #0d0a1a;
+            --cds-background-hover: #1a1528;
+            --cds-background-active: #2a2440;
+            --cds-background-selected: #1e1830;
+            --cds-layer-01: #151025;
+            --cds-layer-02: #231c38;
+            --cds-layer-hover: #2a2245;
+            --cds-layer-active: #3d3460;
+            --cds-border-subtle: #2a2440;
+            --cds-border-strong: #4a4070;
+
+            /* Text colors - soft moonlight */
+            --cds-text-primary: #f5f0e8;
+            --cds-text-secondary: #c9c0d8;
+            --cds-text-placeholder: #6b6080;
+            --cds-text-helper: #9088a8;
+            --cds-text-on-color: #0d0a1a;
+            --cds-text-inverse: #0d0a1a;
+
+            /* Interactive colors - Gold (crescent moon & stars) */
+            --cds-interactive: #d4af37;
+            --cds-interactive-hover: #e8c547;
+            --cds-interactive-active: #c9a227;
+            --cds-focus: #d4af37;
+            --cds-link-primary: #e8c547;
+            --cds-link-secondary: #f0d060;
+
+            /* Support colors */
+            --cds-support-error: #e85d75;
+            --cds-support-success: #5cb885;
+            --cds-support-warning: #e8c547;
+            --cds-support-info: #7b68c8;
+
+            /* Button colors - Gold */
+            --cds-button-primary: #d4af37;
+            --cds-button-primary-hover: #c9a227;
+            --cds-button-secondary: #4a4070;
+            --cds-button-tertiary: #f5f0e8;
+
+            /* Code block colors */
+            --cds-code-background: #151025;
+            --cds-code-header: #231c38;
+            --cds-code-border: #3d3460;
+        }
+
+        /* Syntax Highlighting - Ramadan Theme */
+        [data-theme="ramadan"] .code-comment { color: #6b6080; }
+        [data-theme="ramadan"] .code-property { color: #e8c547; }
+        [data-theme="ramadan"] .code-value { color: #d4af37; }
+        [data-theme="ramadan"] .code-keyword { color: #c785c8; }
+        [data-theme="ramadan"] .code-string { color: #5cb885; }
+        [data-theme="ramadan"] .code-type { color: #7b9fd4; }
+        [data-theme="ramadan"] .code-number { color: #e8c547; }
+
+        body {
+            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--cds-background);
+            color: var(--cds-text-primary);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* ============================================
+           LAYOUT
+        ============================================ */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           SIDEBAR - Carbon UI Shell
+        ============================================ */
+        .sidebar {
+            width: 256px;
+            background: var(--cds-layer-01);
+            border-right: 1px solid var(--cds-border-subtle);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--cds-border-subtle);
+        }
+
+        .sidebar-logo {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cds-text-primary);
+            letter-spacing: 0.1px;
+        }
+
+        .sidebar-logo span {
+            color: var(--cds-interactive);
+        }
+
+        .sidebar-nav {
+            padding: 16px 0;
+        }
+
+        .nav-group-title {
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.32px;
+            color: var(--cds-text-secondary);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--cds-text-secondary);
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: var(--cds-layer-hover);
+            color: var(--cds-text-primary);
+        }
+
+        .nav-item.active {
+            background-color: var(--cds-background-selected);
+            color: var(--cds-text-primary);
+            border-left-color: var(--cds-interactive);
+        }
+
+        .nav-item svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .nav-item.disabled {
+            color: var(--cds-text-placeholder);
+            cursor: not-allowed;
+        }
+
+        .nav-item.disabled:hover {
+            background-color: transparent;
+            color: var(--cds-text-placeholder);
+        }
+
+        .nav-item .coming-soon {
+            margin-left: auto;
+            font-size: 11px;
+            padding: 2px 8px;
+            background-color: var(--cds-layer-02);
+            border-radius: 24px;
+            color: var(--cds-text-helper);
+        }
+
+        .nav-divider {
+            height: 1px;
+            background-color: var(--cds-border-subtle);
+            margin: 16px 0;
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            padding: 12px 16px;
+            margin: 8px 16px;
+            background: var(--cds-layer-02);
+            border-radius: 4px;
+        }
+
+        .theme-selector-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cds-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.32px;
+            margin-bottom: 10px;
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 6px;
+        }
+
+        .theme-option {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 4px;
+            background: var(--cds-layer-01);
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .theme-option:hover {
+            background: var(--cds-layer-hover);
+        }
+
+        .theme-option.active {
+            border-color: var(--cds-interactive);
+            background: var(--cds-background-selected);
+        }
+
+        .theme-option svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--cds-text-secondary);
+            transition: fill 150ms ease;
+        }
+
+        .theme-option.active svg {
+            fill: var(--cds-interactive);
+        }
+
+        .theme-option-label {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--cds-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+
+        .theme-option.active .theme-option-label {
+            color: var(--cds-interactive);
+        }
+
+        /* Ramadan crescent with star decoration */
+        [data-theme="ramadan"] .sidebar-logo span {
+            color: #d4af37;
+        }
+
+        .sidebar-ramadan-icon {
+            display: none;
+            width: 20px;
+            height: 20px;
+            margin-left: auto;
+            fill: #d4af37;
+            animation: gentle-glow 2s ease-in-out infinite;
+        }
+
+        [data-theme="ramadan"] .sidebar-ramadan-icon {
+            display: block;
+        }
+
+        @keyframes gentle-glow {
+            0%, 100% { opacity: 0.7; filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.3)); }
+            50% { opacity: 1; filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.6)); }
+        }
+
+        /* ============================================
+           RAMADAN DECORATIONS
+        ============================================ */
+        .ramadan-decorations {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        [data-theme="ramadan"] .ramadan-decorations {
+            display: block;
+        }
+
+
+        /* Stars */
+        .ramadan-star {
+            position: absolute;
+            fill: #d4af37;
+            opacity: 0.6;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        .ramadan-star:nth-child(2) { animation-delay: 0.3s; }
+        .ramadan-star:nth-child(3) { animation-delay: 0.6s; }
+        .ramadan-star:nth-child(4) { animation-delay: 0.9s; }
+        .ramadan-star:nth-child(5) { animation-delay: 1.2s; }
+        .ramadan-star:nth-child(6) { animation-delay: 0.4s; }
+        .ramadan-star:nth-child(7) { animation-delay: 0.7s; }
+        .ramadan-star:nth-child(8) { animation-delay: 1s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Crescent Moon */
+        .ramadan-crescent {
+            position: absolute;
+            fill: #d4af37;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+        }
+
+        /* Lanterns */
+        .ramadan-lantern {
+            position: absolute;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .ramadan-lantern:nth-child(2) { animation-delay: 0.5s; }
+        .ramadan-lantern:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .lantern-body {
+            fill: #d4af37;
+        }
+
+        .lantern-glow {
+            fill: #e8c547;
+            opacity: 0.8;
+            animation: glow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .lantern-top {
+            fill: #c9a227;
+        }
+
+        .lantern-chain {
+            stroke: #d4af37;
+            stroke-width: 1;
+            fill: none;
+        }
+
+        /* Clouds */
+        .ramadan-cloud {
+            position: absolute;
+            fill: rgba(200, 180, 220, 0.15);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .ramadan-cloud:nth-child(2) {
+            animation: float 25s ease-in-out infinite reverse;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(20px); }
+        }
+
+        /* Mosque silhouette hint */
+        .ramadan-mosque {
+            position: absolute;
+            bottom: 0;
+            fill: rgba(30, 20, 50, 0.3);
+        }
+
+        /* ============================================
+           MAIN CONTENT
+        ============================================ */
+        .main-content {
+            flex: 1;
+            margin-left: 256px;
+            min-height: 100vh;
+            background-color: var(--cds-background);
+        }
+
+        .content-header {
+            position: sticky;
+            top: 0;
+            background: var(--cds-layer-01);
+            border-bottom: 1px solid var(--cds-border-subtle);
+            padding: 16px 32px;
+            z-index: 50;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="ramadan"] .content-header {
+            background: linear-gradient(180deg, #1a1030 0%, var(--cds-layer-01) 100%);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--cds-text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .breadcrumb a {
+            color: var(--cds-link-primary);
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--cds-link-secondary);
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: var(--cds-text-placeholder);
+        }
+
+        .breadcrumb-current {
+            color: var(--cds-text-primary);
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--cds-text-primary);
+            letter-spacing: 0;
+        }
+
+        .content-body {
+            padding: 32px;
+        }
+
+        /* ============================================
+           PAGE SECTIONS
+        ============================================ */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ============================================
+           TABS - Carbon Style
+        ============================================ */
+        .tabs-container {
+            margin-bottom: 32px;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--cds-border-subtle);
+            margin-bottom: 24px;
+        }
+
+        .tab-button {
+            padding: 13px 16px 11px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--cds-text-secondary);
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            font-family: inherit;
+        }
+
+        .tab-button:hover {
+            color: var(--cds-text-primary);
+            background-color: var(--cds-layer-hover);
+        }
+
+        .tab-button.active {
+            color: var(--cds-text-primary);
+            border-bottom-color: var(--cds-interactive);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ============================================
+           OVERVIEW TAB - Carbon Cards
+        ============================================ */
+        .overview-section {
+            background: var(--cds-layer-01);
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .overview-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cds-text-primary);
+            margin-bottom: 16px;
+            letter-spacing: 0.16px;
+        }
+
+        .overview-section p {
+            font-size: 14px;
+            color: var(--cds-text-secondary);
+            line-height: 1.71;
+        }
+
+        .color-palette-preview {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .palette-swatch {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--cds-border-subtle);
+        }
+
+        /* Layout Preview */
+        .layout-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .breakpoint-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .breakpoint-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--cds-text-secondary);
+            min-width: 60px;
+        }
+
+        .breakpoint-visual {
+            height: 8px;
+            background: var(--cds-interactive);
+            opacity: 0.7;
+            transition: opacity 150ms;
+        }
+
+        .breakpoint-visual:hover {
+            opacity: 1;
+        }
+
+        .breakpoint-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--cds-text-primary);
+            min-width: 50px;
+            text-align: right;
+        }
+
+        /* Spacing Preview */
+        .spacing-preview {
+            display: inline-block;
+            background: var(--cds-interactive);
+            opacity: 0.6;
+            min-width: 8px;
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        .overview-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .stat-card {
+            background: var(--cds-layer-02);
+            padding: 16px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 300;
+            color: var(--cds-text-primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--cds-text-secondary);
+            margin-top: 8px;
+            letter-spacing: 0.32px;
+        }
+
+        /* ============================================
+           CODE TAB - Carbon Code Snippet
+        ============================================ */
+        .code-section {
+            margin-bottom: 24px;
+        }
+
+        .code-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .code-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cds-text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-section-title .platform-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .code-block {
+            background: var(--cds-code-background);
+            overflow: hidden;
+        }
+
+        .code-block-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--cds-code-header);
+            border-bottom: 1px solid var(--cds-code-border);
+        }
+
+        .code-block-filename {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--cds-text-secondary);
+        }
+
+        .code-copy-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--cds-text-primary);
+            background-color: transparent;
+            border: 1px solid var(--cds-button-tertiary);
+            cursor: pointer;
+            transition: all 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            font-family: inherit;
+        }
+
+        .code-copy-btn:hover {
+            background-color: var(--cds-button-tertiary);
+            color: var(--cds-text-inverse);
+        }
+
+        .code-copy-btn.copied {
+            background-color: var(--cds-support-success);
+            border-color: var(--cds-support-success);
+            color: var(--cds-text-inverse);
+        }
+
+        .code-block pre {
+            padding: 16px;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        .code-block code {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--cds-text-primary);
+        }
+
+        /* Syntax Highlighting - Carbon Dark */
+        .code-comment { color: #6f6f6f; }
+        .code-property { color: #82cfff; }
+        .code-value { color: #78a9ff; }
+        .code-keyword { color: #ff7eb6; }
+        .code-string { color: #42be65; }
+        .code-type { color: #3ddbd9; }
+        .code-number { color: #82cfff; }
+
+        /* Syntax Highlighting - Carbon Light */
+        [data-theme="light"] .code-comment { color: #6f6f6f; }
+        [data-theme="light"] .code-property { color: #0043ce; }
+        [data-theme="light"] .code-value { color: #0043ce; }
+        [data-theme="light"] .code-keyword { color: #a2191f; }
+        [data-theme="light"] .code-string { color: #198038; }
+        [data-theme="light"] .code-type { color: #005d5d; }
+        [data-theme="light"] .code-number { color: #0043ce; }
+
+        /* ============================================
+           TOKEN SECTIONS
+        ============================================ */
+        .token-section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--cds-border-subtle);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--cds-text-primary);
+            text-transform: capitalize;
+        }
+
+        .section-badge {
+            font-size: 12px;
+            font-weight: 400;
+            padding: 4px 12px;
+            background-color: var(--cds-layer-02);
+            color: var(--cds-text-secondary);
+        }
+
+        /* ============================================
+           TOKEN TABLE - Carbon Data Table
+        ============================================ */
+        .token-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--cds-layer-01);
+        }
+
+        .token-table th {
+            text-align: left;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cds-text-primary);
+            background-color: var(--cds-layer-02);
+            border-bottom: 1px solid var(--cds-border-strong);
+            letter-spacing: 0.16px;
+        }
+
+        .token-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--cds-border-subtle);
+            font-size: 14px;
+            color: var(--cds-text-secondary);
+        }
+
+        .token-table tr:hover {
+            background-color: var(--cds-layer-hover);
+        }
+
+        /* ============================================
+           COLOR PREVIEW
+        ============================================ */
+        .color-preview {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--cds-border-subtle);
+        }
+
+        .color-preview.checkerboard {
+            background-image:
+                linear-gradient(45deg, #525252 25%, transparent 25%),
+                linear-gradient(-45deg, #525252 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #525252 75%),
+                linear-gradient(-45deg, transparent 75%, #525252 75%);
+            background-size: 8px 8px;
+            background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+        }
+
+        .color-preview-inner {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ============================================
+           TOKEN VALUES
+        ============================================ */
+        .token-name {
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--cds-text-primary);
+        }
+
+        .css-variable {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 12px;
+            color: var(--cds-link-primary);
+            background-color: var(--cds-layer-02);
+            padding: 4px 8px;
+        }
+
+        .token-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            color: var(--cds-text-secondary);
+        }
+
+        .hex-value {
+            text-transform: uppercase;
+        }
+
+        .copy-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--cds-text-primary);
+            background-color: transparent;
+            border: 1px solid var(--cds-button-tertiary);
+            cursor: pointer;
+            transition: all 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            font-family: inherit;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--cds-button-tertiary);
+            color: var(--cds-text-inverse);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--cds-support-success);
+            border-color: var(--cds-support-success);
+            color: var(--cds-text-inverse);
+        }
+
+        /* Download Button */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--cds-text-on-color);
+            background-color: var(--cds-button-primary);
+            border: none;
+            cursor: pointer;
+            transition: background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            font-family: inherit;
+        }
+
+        .download-btn:hover {
+            background-color: var(--cds-button-primary-hover);
+        }
+
+        .download-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .section-header-with-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .section-header-with-action h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--cds-text-primary);
+            letter-spacing: 0.16px;
+            margin: 0;
+        }
+
+        /* ============================================
+           LOADING & ERROR STATES
+        ============================================ */
+        .loading {
+            text-align: center;
+            padding: 48px;
+            color: var(--cds-text-secondary);
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--cds-border-subtle);
+            border-top-color: var(--cds-interactive);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .token-table th:nth-child(3),
+            .token-table td:nth-child(3) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-body {
+                padding: 16px;
+            }
+
+            .token-table th:nth-child(4),
+            .token-table td:nth-child(4) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">Iron Heart<span>DS</span></div>
+                <!-- Ramadan mini decoration for sidebar -->
+                <svg class="sidebar-ramadan-icon" viewBox="0 0 24 24">
+                    <path d="M12,2C9.5,2,7.5,4,7.5,6.5c0,1.5,0.7,2.8,1.8,3.7C6.5,11.4,4.5,14.1,4.5,17.3C4.5,21,7.5,24,12,24s7.5-3,7.5-6.7c0-3.2-2-5.9-4.8-7.1c1.1-0.9,1.8-2.2,1.8-3.7C16.5,4,14.5,2,12,2z"/>
+                    <polygon points="18,3 18,5 16,5 16,6 18,6 18,8 19,8 19,6 21,6 21,5 19,5 19,3"/>
+                </svg>
+            </div>
+            <nav class="sidebar-nav">
+                <!-- Foundation Section -->
+                <div class="nav-group-title">Foundation</div>
+
+                <a href="#colors" class="nav-item active" onclick="showPage('colors')">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2Zm0,26A12,12,0,1,1,28,16,12,12,0,0,1,16,28Z"/>
+                        <circle cx="16" cy="16" r="6"/>
+                    </svg>
+                    Colors
+                </a>
+
+                <a href="#typography" class="nav-item disabled">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M25,4H7A2,2,0,0,0,5,6v4H7V6H25V26H7V22H5v4a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V6A2,2,0,0,0,25,4Z"/>
+                        <polygon points="14.59 20.59 18.17 17 4 17 4 15 18.17 15 14.59 11.41 16 10 22 16 16 22 14.59 20.59"/>
+                    </svg>
+                    Typography
+                    <span class="coming-soon">Soon</span>
+                </a>
+
+                <a href="#spacing" class="nav-item disabled">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M28,26H4V6H6V24H28Z"/>
+                        <rect x="10" y="18" width="4" height="6"/>
+                        <rect x="16" y="12" width="4" height="12"/>
+                        <rect x="22" y="8" width="4" height="16"/>
+                    </svg>
+                    Spacing
+                    <span class="coming-soon">Soon</span>
+                </a>
+
+                <a href="#shadow" class="nav-item disabled">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M28,8H4V6H28Zm0,6H4V12H28Zm-10,6H4V18H18Zm10,0H22V18h6Zm0,6H14V24H28ZM12,26H4V24h8Z"/>
+                    </svg>
+                    Shadow
+                    <span class="coming-soon">Soon</span>
+                </a>
+
+                <a href="#border" class="nav-item disabled">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M4,4V28H28V4ZM26,26H6V6H26Z"/>
+                    </svg>
+                    Border
+                    <span class="coming-soon">Soon</span>
+                </a>
+
+                <a href="#layout" class="nav-item" onclick="showPage('layout')">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M8,4V8H4v2h4v8H4v2h4v8H20V22h8V20H20V12h8V10H20V4ZM10,6h8v4H10ZM18,18H10V14h8Zm0,8H10V22h8Z"/>
+                    </svg>
+                    Layout
+                </a>
+
+                <a href="#units" class="nav-item disabled">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M29,10H24V3H22V29H10V22H3v2H8V29h2V10H24V7H29Z"/>
+                    </svg>
+                    Units
+                    <span class="coming-soon">Soon</span>
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <!-- Components Section -->
+                <div class="nav-group-title">Components</div>
+
+                <a href="#components" class="nav-item disabled">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M26,6v4H16V6H26m0-2H16a2,2,0,0,0-2,2v4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V6a2,2,0,0,0-2-2Z"/>
+                        <path d="M10,16v4H6V16h4m0-2H6a2,2,0,0,0-2,2v4a2,2,0,0,0,2,2h4a2,2,0,0,0,2-2V16a2,2,0,0,0-2-2Z"/>
+                        <path d="M26,16v4H16V16H26m0-2H16a2,2,0,0,0-2,2v4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V16a2,2,0,0,0-2-2Z"/>
+                        <path d="M10,6v4H6V6h4m0-2H6A2,2,0,0,0,4,6v4a2,2,0,0,0,2,2h4a2,2,0,0,0,2-2V6a2,2,0,0,0-2-2Z"/>
+                        <path d="M26,22v4H6V22H26m0-2H6a2,2,0,0,0-2,2v4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V22a2,2,0,0,0-2-2Z"/>
+                    </svg>
+                    Components
+                    <span class="coming-soon">Soon</span>
+                </a>
+
+                <div class="nav-divider"></div>
+
+                <!-- Theme Selector -->
+                <div class="theme-selector">
+                    <div class="theme-selector-label">Theme</div>
+                    <div class="theme-options">
+                        <!-- Dark Theme -->
+                        <div class="theme-option active" data-theme="dark" onclick="setTheme('dark')">
+                            <svg viewBox="0 0 32 32">
+                                <path d="M13.5025,5.4136A15.0755,15.0755,0,0,0,25.096,23.6082a11.1134,11.1134,0,0,1-7.9749,3.3893c-.1385,0-.2782-.0051-.4178-.0153A11.0944,11.0944,0,0,1,13.5025,5.4136M14.98,3a1.0024,1.0024,0,0,0-.1746.0156A13.0959,13.0959,0,0,0,16.63,28.9973c.1641.0107.3282.0158.4909.0158A13.0724,13.0724,0,0,0,27.4985,18.696a1,1,0,0,0-1.0742-1.3682,13.0839,13.0839,0,0,1-10.458-13.1612A1,1,0,0,0,14.98,3Z"/>
+                            </svg>
+                            <span class="theme-option-label">Dark</span>
+                        </div>
+                        <!-- Light Theme -->
+                        <div class="theme-option" data-theme="light" onclick="setTheme('light')">
+                            <svg viewBox="0 0 32 32">
+                                <path d="M16,12a4,4,0,1,1-4,4,4.0045,4.0045,0,0,1,4-4m0-2a6,6,0,1,0,6,6,6,6,0,0,0-6-6Z"/>
+                                <rect x="6.954" y="4.954" width="2" height="4.252" transform="translate(-3.2601 7.9536) rotate(-45)"/>
+                                <rect x="2" y="15" width="4.252" height="2"/>
+                                <rect x="6.954" y="22.794" width="2" height="4.252" transform="translate(-14.0564 12.3505) rotate(-45)"/>
+                                <rect x="15" y="25.748" width="2" height="4.252"/>
+                                <rect x="23.046" y="22.794" width="2" height="4.252" transform="translate(-9.6593 24.1463) rotate(-45)"/>
+                                <rect x="25.748" y="15" width="4.252" height="2"/>
+                                <rect x="23.046" y="4.954" width="2" height="4.252" transform="translate(1.1369 19.7495) rotate(-45)"/>
+                                <rect x="15" y="2" width="2" height="4.252"/>
+                            </svg>
+                            <span class="theme-option-label">Light</span>
+                        </div>
+                        <!-- Ramadan Theme -->
+                        <div class="theme-option" data-theme="ramadan" onclick="setTheme('ramadan')">
+                            <svg viewBox="0 0 32 32">
+                                <path d="M14.134,3.004c-0.058,0.005-0.116,0.016-0.174,0.016C7.334,3.02,2,8.354,2,15.02c0,6.627,5.373,12,12,12 c4.418,0,8.418-2.418,10.535-6.176c-1.027,0.394-2.121,0.656-3.268,0.656c-4.963,0-9-4.037-9-9 C12.268,8.679,12.858,5.508,14.134,3.004z"/>
+                                <polygon points="25,2 25,5 22,5 22,7 25,7 25,10 27,10 27,7 30,7 30,5 27,5 27,2"/>
+                            </svg>
+                            <span class="theme-option-label">Ramadan</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Colors Page -->
+            <div id="colors-page" class="page-section active">
+                <header class="content-header">
+                    <!-- Ramadan Decorations -->
+                    <div class="ramadan-decorations">
+                        <!-- Clouds -->
+                        <svg class="ramadan-cloud" style="top: -10px; left: 5%; width: 120px;" viewBox="0 0 120 40">
+                            <ellipse cx="30" cy="25" rx="25" ry="15"/>
+                            <ellipse cx="55" cy="20" rx="30" ry="18"/>
+                            <ellipse cx="85" cy="25" rx="25" ry="15"/>
+                        </svg>
+                        <svg class="ramadan-cloud" style="top: 5px; right: 10%; width: 100px;" viewBox="0 0 120 40">
+                            <ellipse cx="30" cy="25" rx="25" ry="15"/>
+                            <ellipse cx="55" cy="20" rx="30" ry="18"/>
+                            <ellipse cx="85" cy="25" rx="25" ry="15"/>
+                        </svg>
+
+                        <!-- Stars -->
+                        <svg class="ramadan-star" style="top: 12px; left: 15%; width: 8px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 20px; left: 25%; width: 6px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 8px; left: 40%; width: 10px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 25px; left: 55%; width: 5px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 10px; right: 30%; width: 7px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 18px; right: 20%; width: 9px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 5px; right: 5%; width: 6px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 30px; left: 70%; width: 5px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+
+                        <!-- Crescent Moon -->
+                        <svg class="ramadan-crescent" style="top: 8px; right: 15%; width: 28px;" viewBox="0 0 32 32">
+                            <path d="M14.134,3.004c-0.058,0.005-0.116,0.016-0.174,0.016C7.334,3.02,2,8.354,2,15.02c0,6.627,5.373,12,12,12 c4.418,0,8.418-2.418,10.535-6.176c-1.027,0.394-2.121,0.656-3.268,0.656c-4.963,0-9-4.037-9-9 C12.268,8.679,12.858,5.508,14.134,3.004z"/>
+                        </svg>
+
+                        <!-- Lanterns -->
+                        <svg class="ramadan-lantern" style="top: -5px; left: 8%; width: 24px; height: 50px;" viewBox="0 0 30 60">
+                            <line class="lantern-chain" x1="15" y1="0" x2="15" y2="15"/>
+                            <circle class="lantern-top" cx="15" cy="17" r="3"/>
+                            <path class="lantern-body" d="M8,20 Q5,30 8,45 L22,45 Q25,30 22,20 Z"/>
+                            <ellipse class="lantern-glow" cx="15" cy="32" rx="5" ry="8"/>
+                            <ellipse class="lantern-top" cx="15" cy="47" rx="6" ry="2"/>
+                        </svg>
+                        <svg class="ramadan-lantern" style="top: -8px; right: 5%; width: 20px; height: 45px;" viewBox="0 0 30 60">
+                            <line class="lantern-chain" x1="15" y1="0" x2="15" y2="15"/>
+                            <circle class="lantern-top" cx="15" cy="17" r="3"/>
+                            <path class="lantern-body" d="M8,20 Q5,30 8,45 L22,45 Q25,30 22,20 Z"/>
+                            <ellipse class="lantern-glow" cx="15" cy="32" rx="5" ry="8"/>
+                            <ellipse class="lantern-top" cx="15" cy="47" rx="6" ry="2"/>
+                        </svg>
+                        <svg class="ramadan-lantern" style="top: -3px; left: 30%; width: 18px; height: 40px;" viewBox="0 0 30 60">
+                            <line class="lantern-chain" x1="15" y1="0" x2="15" y2="15"/>
+                            <circle class="lantern-top" cx="15" cy="17" r="3"/>
+                            <path class="lantern-body" d="M8,20 Q5,30 8,45 L22,45 Q25,30 22,20 Z"/>
+                            <ellipse class="lantern-glow" cx="15" cy="32" rx="5" ry="8"/>
+                            <ellipse class="lantern-top" cx="15" cy="47" rx="6" ry="2"/>
+                        </svg>
+                    </div>
+
+                    <div class="breadcrumb">
+                        <a href="#">Iron Heart DS</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <a href="#">Foundation</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">Colors</span>
+                    </div>
+                    <h1 class="page-title">Primitive Colors</h1>
+                </header>
+
+                <div class="content-body">
+                    <!-- Tabs -->
+                    <div class="tabs-container">
+                        <div class="tabs-header">
+                            <button class="tab-button active" onclick="switchTab('colors', 'overview')">Overview</button>
+                            <button class="tab-button" onclick="switchTab('colors', 'usages')">Usages</button>
+                            <button class="tab-button" onclick="switchTab('colors', 'code')">Code</button>
+                        </div>
+
+                        <!-- Overview Tab -->
+                        <div id="colors-overview-tab" class="tab-content active">
+                            <div class="overview-section">
+                                <h3>About Primitive Colors</h3>
+                                <p>Primitive colors are the foundational color values in our design system. These raw color tokens serve as the building blocks for semantic colors and component-level styling. Each color scale includes multiple shades ranging from 50 (lightest) to 900 (darkest), providing flexibility for various use cases including backgrounds, text, borders, and interactive states.</p>
+                            </div>
+
+                            <div class="overview-section">
+                                <h3>Color Palette</h3>
+                                <p>Our color system includes the following color families:</p>
+                                <div id="overviewPalettePreview" class="color-palette-preview">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <div class="overview-section">
+                                <h3>Statistics</h3>
+                                <div id="overviewStats" class="overview-stats">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Usages Tab -->
+                        <div id="colors-usages-tab" class="tab-content">
+                            <div id="colorsSections">
+                                <div class="loading">
+                                    <div class="loading-spinner"></div>
+                                    Loading color tokens...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Code Tab -->
+                        <div id="colors-code-tab" class="tab-content">
+                            <!-- CSS Code -->
+                            <div class="code-section">
+                                <div class="code-section-header">
+                                    <h3 class="code-section-title">
+                                        <svg class="platform-icon" viewBox="0 0 32 32" fill="currentColor">
+                                            <path d="M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z"/>
+                                            <path d="M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z"/>
+                                        </svg>
+                                        CSS Variables
+                                    </h3>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-block-header">
+                                        <span class="code-block-filename">colors.css</span>
+                                        <button class="code-copy-btn" onclick="copyCodeBlock('cssCode', this)">Copy</button>
+                                    </div>
+                                    <pre><code id="cssCode">/* Loading... */</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- iOS Code -->
+                            <div class="code-section">
+                                <div class="code-section-header">
+                                    <h3 class="code-section-title">
+                                        <svg class="platform-icon" viewBox="0 0 32 32" fill="currentColor">
+                                            <path d="M24.7351,20.8037a5.1826,5.1826,0,0,1,2.4658,4.3466,5.5374,5.5374,0,0,1-3.2062,4.7875,3.2768,3.2768,0,0,1-3.7178-.4714A2.9478,2.9478,0,0,0,18.5,28.5a3.0147,3.0147,0,0,0-1.8516.9531A3.04,3.04,0,0,1,14.5,30.5a3.1163,3.1163,0,0,1-2.2261-.9531A3.0147,3.0147,0,0,0,10.4221,28.5a3.1163,3.1163,0,0,0-2.2261.9531,3.2768,3.2768,0,0,1-3.7178.4714A5.5374,5.5374,0,0,1,1.272,25.1377,5.1826,5.1826,0,0,1,3.7378,20.791a12.3869,12.3869,0,0,1,1.7231-1.7231,7.5,7.5,0,0,1,10.0782,0A12.3869,12.3869,0,0,1,17.2622,20.791a5.17,5.17,0,0,1,2.4589-4.332A8.9878,8.9878,0,0,0,13,6a9,9,0,0,0-9,9v.5a3.5,3.5,0,0,1,0,7V22a7,7,0,0,0,7,7,3.0147,3.0147,0,0,0,1.8516-.9531A3.04,3.04,0,0,1,14.5,27.5a2.9478,2.9478,0,0,0-1.7769.9664,3.2768,3.2768,0,0,1-3.7178.4714A5.5374,5.5374,0,0,1,5.8,24.15,5.17,5.17,0,0,1,8.2622,19.791a12.3869,12.3869,0,0,1,1.7231-1.7231,7.5,7.5,0,0,1,10.0782,0,12.3869,12.3869,0,0,1,1.7231,1.7231,5.17,5.17,0,0,1,2.9485,1.0127Z"/>
+                                        </svg>
+                                        iOS (Swift)
+                                    </h3>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-block-header">
+                                        <span class="code-block-filename">Colors.swift</span>
+                                        <button class="code-copy-btn" onclick="copyCodeBlock('iosCode', this)">Copy</button>
+                                    </div>
+                                    <pre><code id="iosCode">/* Loading... */</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Android Code -->
+                            <div class="code-section">
+                                <div class="code-section-header">
+                                    <h3 class="code-section-title">
+                                        <svg class="platform-icon" viewBox="0 0 32 32" fill="currentColor">
+                                            <path d="M6,18c0,.55.45,1,1,1h1v3.5c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5V19h2v3.5c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5V19h1c.55,0,1-.45,1-1V8H6v10zM3.5,8C2.67,8,2,8.67,2,9.5v7c0,.83.67,1.5,1.5,1.5S5,17.33,5,16.5v-7C5,8.67,4.33,8,3.5,8zm17,0c-.83,0-1.5.67-1.5,1.5v7c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51,0-.71-.2-.2-.51-.2-.71,0l-1.48,1.48C13.85,1.23,12.95,1,12,1c-.96,0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71,0-.2.2-.2.51,0,.71l1.31,1.31C6.97,3.26,6,5.01,6,7h12c0-1.99-.97-3.75-2.47-4.84zM10,5H9V4h1v1zm5,0h-1V4h1v1z"/>
+                                        </svg>
+                                        Android (XML)
+                                    </h3>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-block-header">
+                                        <span class="code-block-filename">colors.xml</span>
+                                        <button class="code-copy-btn" onclick="copyCodeBlock('androidCode', this)">Copy</button>
+                                    </div>
+                                    <pre><code id="androidCode">/* Loading... */</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layout Page -->
+            <div id="layout-page" class="page-section">
+                <header class="content-header">
+                    <!-- Ramadan Decorations -->
+                    <div class="ramadan-decorations">
+                        <!-- Clouds -->
+                        <svg class="ramadan-cloud" style="top: -10px; left: 5%; width: 120px;" viewBox="0 0 120 40">
+                            <ellipse cx="30" cy="25" rx="25" ry="15"/>
+                            <ellipse cx="55" cy="20" rx="30" ry="18"/>
+                            <ellipse cx="85" cy="25" rx="25" ry="15"/>
+                        </svg>
+                        <svg class="ramadan-cloud" style="top: 5px; right: 10%; width: 100px;" viewBox="0 0 120 40">
+                            <ellipse cx="30" cy="25" rx="25" ry="15"/>
+                            <ellipse cx="55" cy="20" rx="30" ry="18"/>
+                            <ellipse cx="85" cy="25" rx="25" ry="15"/>
+                        </svg>
+
+                        <!-- Stars -->
+                        <svg class="ramadan-star" style="top: 12px; left: 15%; width: 8px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 20px; left: 25%; width: 6px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 8px; left: 40%; width: 10px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 25px; left: 55%; width: 5px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 10px; right: 30%; width: 7px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 18px; right: 20%; width: 9px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 5px; right: 5%; width: 6px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+                        <svg class="ramadan-star" style="top: 30px; left: 70%; width: 5px;" viewBox="0 0 24 24">
+                            <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/>
+                        </svg>
+
+                        <!-- Crescent Moon -->
+                        <svg class="ramadan-crescent" style="top: 8px; right: 15%; width: 28px;" viewBox="0 0 32 32">
+                            <path d="M14.134,3.004c-0.058,0.005-0.116,0.016-0.174,0.016C7.334,3.02,2,8.354,2,15.02c0,6.627,5.373,12,12,12 c4.418,0,8.418-2.418,10.535-6.176c-1.027,0.394-2.121,0.656-3.268,0.656c-4.963,0-9-4.037-9-9 C12.268,8.679,12.858,5.508,14.134,3.004z"/>
+                        </svg>
+
+                        <!-- Lanterns -->
+                        <svg class="ramadan-lantern" style="top: -5px; left: 8%; width: 24px; height: 50px;" viewBox="0 0 30 60">
+                            <line class="lantern-chain" x1="15" y1="0" x2="15" y2="15"/>
+                            <circle class="lantern-top" cx="15" cy="17" r="3"/>
+                            <path class="lantern-body" d="M8,20 Q5,30 8,45 L22,45 Q25,30 22,20 Z"/>
+                            <ellipse class="lantern-glow" cx="15" cy="32" rx="5" ry="8"/>
+                            <ellipse class="lantern-top" cx="15" cy="47" rx="6" ry="2"/>
+                        </svg>
+                        <svg class="ramadan-lantern" style="top: -8px; right: 5%; width: 20px; height: 45px;" viewBox="0 0 30 60">
+                            <line class="lantern-chain" x1="15" y1="0" x2="15" y2="15"/>
+                            <circle class="lantern-top" cx="15" cy="17" r="3"/>
+                            <path class="lantern-body" d="M8,20 Q5,30 8,45 L22,45 Q25,30 22,20 Z"/>
+                            <ellipse class="lantern-glow" cx="15" cy="32" rx="5" ry="8"/>
+                            <ellipse class="lantern-top" cx="15" cy="47" rx="6" ry="2"/>
+                        </svg>
+                        <svg class="ramadan-lantern" style="top: -3px; left: 30%; width: 18px; height: 40px;" viewBox="0 0 30 60">
+                            <line class="lantern-chain" x1="15" y1="0" x2="15" y2="15"/>
+                            <circle class="lantern-top" cx="15" cy="17" r="3"/>
+                            <path class="lantern-body" d="M8,20 Q5,30 8,45 L22,45 Q25,30 22,20 Z"/>
+                            <ellipse class="lantern-glow" cx="15" cy="32" rx="5" ry="8"/>
+                            <ellipse class="lantern-top" cx="15" cy="47" rx="6" ry="2"/>
+                        </svg>
+                    </div>
+
+                    <div class="breadcrumb">
+                        <a href="#">Iron Heart DS</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <a href="#">Foundation</a>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb-current">Layout</span>
+                    </div>
+                    <h1 class="page-title">Layout Primitives</h1>
+                </header>
+
+                <div class="content-body">
+                    <!-- Tabs -->
+                    <div class="tabs-container">
+                        <div class="tabs-header">
+                            <button class="tab-button active" onclick="switchTab('layout', 'overview')">Overview</button>
+                            <button class="tab-button" onclick="switchTab('layout', 'usages')">Usages</button>
+                            <button class="tab-button" onclick="switchTab('layout', 'code')">Code</button>
+                        </div>
+
+                        <!-- Overview Tab -->
+                        <div id="layout-overview-tab" class="tab-content active">
+                            <div class="overview-section">
+                                <h3>About Layout Primitives</h3>
+                                <p>Layout primitives define the foundational spacing and grid values for our design system. These tokens ensure consistent layouts across all platforms and screen sizes. They include breakpoints for responsive design, grid column counts, gutters, margins, and padding values that create visual harmony and rhythm throughout our applications.</p>
+                            </div>
+
+                            <div class="overview-section">
+                                <h3>Breakpoints</h3>
+                                <p>Our responsive breakpoints define the screen widths at which layouts adapt:</p>
+                                <div id="layoutBreakpointsPreview" class="layout-preview">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <div class="overview-section">
+                                <h3>Statistics</h3>
+                                <div id="layoutStats" class="overview-stats">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Usages Tab -->
+                        <div id="layout-usages-tab" class="tab-content">
+                            <div class="section-header-with-action" style="margin-bottom: 24px;">
+                                <h3 style="font-size: 20px;">All Layout Tokens</h3>
+                                <button class="download-btn" onclick="downloadLayoutJSON()">
+                                    <svg viewBox="0 0 32 32">
+                                        <path d="M26,24v4H6V24H4v4a2,2,0,0,0,2,2H26a2,2,0,0,0,2-2V24Z"/>
+                                        <polygon points="26 14 24.59 12.59 17 20.17 17 2 15 2 15 20.17 7.41 12.59 6 14 16 24 26 14"/>
+                                    </svg>
+                                    Download JSON
+                                </button>
+                            </div>
+                            <div id="layoutSections">
+                                <div class="loading">
+                                    <div class="loading-spinner"></div>
+                                    Loading layout tokens...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Code Tab -->
+                        <div id="layout-code-tab" class="tab-content">
+                            <!-- CSS Code -->
+                            <div class="code-section">
+                                <div class="code-section-header">
+                                    <h3 class="code-section-title">
+                                        <svg class="platform-icon" viewBox="0 0 32 32" fill="currentColor">
+                                            <path d="M28,10V28H10V10H28m0-2H10a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Z"/>
+                                            <path d="M4,18H2V4A2,2,0,0,1,4,2H18V4H4Z"/>
+                                        </svg>
+                                        CSS Variables
+                                    </h3>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-block-header">
+                                        <span class="code-block-filename">layout.css</span>
+                                        <button class="code-copy-btn" onclick="copyCodeBlock('layoutCssCode', this)">Copy</button>
+                                    </div>
+                                    <pre><code id="layoutCssCode">/* Loading... */</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- iOS Code -->
+                            <div class="code-section">
+                                <div class="code-section-header">
+                                    <h3 class="code-section-title">
+                                        <svg class="platform-icon" viewBox="0 0 32 32" fill="currentColor">
+                                            <path d="M24.7351,20.8037a5.1826,5.1826,0,0,1,2.4658,4.3466,5.5374,5.5374,0,0,1-3.2062,4.7875,3.2768,3.2768,0,0,1-3.7178-.4714A2.9478,2.9478,0,0,0,18.5,28.5a3.0147,3.0147,0,0,0-1.8516.9531A3.04,3.04,0,0,1,14.5,30.5a3.1163,3.1163,0,0,1-2.2261-.9531A3.0147,3.0147,0,0,0,10.4221,28.5a3.1163,3.1163,0,0,0-2.2261.9531,3.2768,3.2768,0,0,1-3.7178.4714A5.5374,5.5374,0,0,1,1.272,25.1377,5.1826,5.1826,0,0,1,3.7378,20.791a12.3869,12.3869,0,0,1,1.7231-1.7231,7.5,7.5,0,0,1,10.0782,0A12.3869,12.3869,0,0,1,17.2622,20.791Z"/>
+                                        </svg>
+                                        iOS (Swift)
+                                    </h3>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-block-header">
+                                        <span class="code-block-filename">Layout.swift</span>
+                                        <button class="code-copy-btn" onclick="copyCodeBlock('layoutIosCode', this)">Copy</button>
+                                    </div>
+                                    <pre><code id="layoutIosCode">/* Loading... */</code></pre>
+                                </div>
+                            </div>
+
+                            <!-- Android Code -->
+                            <div class="code-section">
+                                <div class="code-section-header">
+                                    <h3 class="code-section-title">
+                                        <svg class="platform-icon" viewBox="0 0 32 32" fill="currentColor">
+                                            <path d="M6,18c0,.55.45,1,1,1h1v3.5c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5V19h2v3.5c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5V19h1c.55,0,1-.45,1-1V8H6v10zM3.5,8C2.67,8,2,8.67,2,9.5v7c0,.83.67,1.5,1.5,1.5S5,17.33,5,16.5v-7C5,8.67,4.33,8,3.5,8zm17,0c-.83,0-1.5.67-1.5,1.5v7c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5z"/>
+                                        </svg>
+                                        Android (XML)
+                                    </h3>
+                                </div>
+                                <div class="code-block">
+                                    <div class="code-block-header">
+                                        <span class="code-block-filename">dimens.xml</span>
+                                        <button class="code-copy-btn" onclick="copyCodeBlock('layoutAndroidCode', this)">Copy</button>
+                                    </div>
+                                    <pre><code id="layoutAndroidCode">/* Loading... */</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ============================================
+        // EMBEDDED TOKENS (Fallback)
+        // ============================================
+        const embeddedColorTokens = {
+            "turquoise-50": "#dff7f8",
+            "turquoise-100": "#b1ebed",
+            "turquoise-200": "#7edde3",
+            "turquoise-300": "#49cfd8",
+            "turquoise-400": "#1cc5d1",
+            "turquoise-500": "#00bbcb",
+            "turquoise-600": "#00abb9",
+            "turquoise-700": "#00969f",
+            "turquoise-800": "#008288",
+            "turquoise-900": "#005f5e",
+            "gray-50": "#fafafa",
+            "gray-100": "#f4f4f5",
+            "gray-200": "#e4e4e7",
+            "gray-300": "#d4d4d8",
+            "gray-400": "#a1a1aa",
+            "gray-500": "#71717a",
+            "gray-600": "#52525b",
+            "gray-700": "#3f3f46",
+            "gray-800": "#27272a",
+            "gray-900": "#18181b",
+            "red-50": "#fef2f2",
+            "red-100": "#fee2e2",
+            "red-200": "#fecaca",
+            "red-300": "#fca5a5",
+            "red-400": "#f87171",
+            "red-500": "#ef4444",
+            "red-600": "#dc2626",
+            "red-700": "#b91c1c",
+            "red-800": "#991b1b",
+            "red-900": "#7f1d1d",
+            "green-50": "#f0fdf4",
+            "green-100": "#dcfce7",
+            "green-200": "#bbf7d0",
+            "green-300": "#86efac",
+            "green-400": "#4ade80",
+            "green-500": "#22c55e",
+            "green-600": "#16a34a",
+            "green-700": "#15803d",
+            "green-800": "#166534",
+            "green-900": "#14532d",
+            "blue-50": "#eff6ff",
+            "blue-100": "#dbeafe",
+            "blue-200": "#bfdbfe",
+            "blue-300": "#93c5fd",
+            "blue-400": "#60a5fa",
+            "blue-500": "#3b82f6",
+            "blue-600": "#2563eb",
+            "blue-700": "#1d4ed8",
+            "blue-800": "#1e40af",
+            "blue-900": "#1e3a8a",
+            "yellow-50": "#fefce8",
+            "yellow-100": "#fef9c3",
+            "yellow-200": "#fef08a",
+            "yellow-300": "#fde047",
+            "yellow-400": "#facc15",
+            "yellow-500": "#eab308",
+            "yellow-600": "#ca8a04",
+            "yellow-700": "#a16207",
+            "yellow-800": "#854d0e",
+            "yellow-900": "#713f12",
+            "purple-50": "#faf5ff",
+            "purple-100": "#f3e8ff",
+            "purple-200": "#e9d5ff",
+            "purple-300": "#d8b4fe",
+            "purple-400": "#c084fc",
+            "purple-500": "#a855f7",
+            "purple-600": "#9333ea",
+            "purple-700": "#7e22ce",
+            "purple-800": "#6b21a8",
+            "purple-900": "#581c87",
+            "gold-50": "#fdf8e7",
+            "gold-100": "#faf2cc",
+            "gold-300": "#e6c16e",
+            "gold-500": "#cba135",
+            "gold-800": "#a07727",
+            "gold-900": "#5e4314",
+            "orange-50": "#fff3e4",
+            "orange-100": "#ffe1bb",
+            "orange-200": "#ffce90",
+            "orange-300": "#ffba66",
+            "orange-400": "#ffab4c",
+            "orange-500": "#ff9d3f",
+            "orange-600": "#fb923c",
+            "orange-700": "#f38339",
+            "orange-800": "#ec7536",
+            "orange-900": "#df5f32",
+            "primary-black": "#000000",
+            "primary-white": "#ffffff",
+            "alpha-6": "#1717180f",
+            "alpha-10": "#17171819",
+            "alpha-20": "#17171833",
+            "alpha-30": "#1717184c",
+            "alpha-40": "#17171866",
+            "alpha-50": "#1717187f",
+            "alpha-60": "#17171899",
+            "alpha-70": "#171718b2",
+            "alpha-80": "#171718cc",
+            "alpha-90": "#171718e5"
+        };
+
+        // Store loaded tokens for code generation
+        let loadedColorTokens = {};
+
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const colorConfig = {
+            'turquoise': { order: 1, representative: '500' },
+            'gray': { order: 2, representative: '500' },
+            'red': { order: 3, representative: '500' },
+            'green': { order: 4, representative: '500' },
+            'blue': { order: 5, representative: '500' },
+            'yellow': { order: 6, representative: '500' },
+            'purple': { order: 7, representative: '500' },
+            'gold': { order: 8, representative: '500' },
+            'orange': { order: 9, representative: '500' },
+            'primary': { order: 10, representative: 'black' },
+            'alpha': { order: 11, representative: '50' }
+        };
+
+        // ============================================
+        // HELPER FUNCTIONS
+        // ============================================
+        function parseTokenName(tokenName) {
+            const parts = tokenName.split('-');
+            const shade = parts.pop();
+            const category = parts.join('-');
+            return { category, shade };
+        }
+
+        function groupTokens(tokens) {
+            const groups = {};
+            Object.entries(tokens).forEach(([name, value]) => {
+                const { category, shade } = parseTokenName(name);
+                if (!groups[category]) groups[category] = [];
+                groups[category].push({ name, value, shade, category });
+            });
+
+            Object.keys(groups).forEach(category => {
+                groups[category].sort((a, b) => {
+                    const aNum = parseInt(a.shade) || 0;
+                    const bNum = parseInt(b.shade) || 0;
+                    return aNum - bNum;
+                });
+            });
+            return groups;
+        }
+
+        function sortCategories(groups, config) {
+            return Object.keys(groups).sort((a, b) => {
+                const orderA = config[a]?.order || 999;
+                const orderB = config[b]?.order || 999;
+                return orderA - orderB;
+            });
+        }
+
+        function isAlphaColor(value) {
+            return value.length === 9 && value.startsWith('#');
+        }
+
+        function getRepresentativeColor(category, tokens, config) {
+            const rep = config[category]?.representative || '500';
+            const token = tokens.find(t => t.shade === rep);
+            return token?.value || tokens[Math.floor(tokens.length / 2)]?.value || '#ccc';
+        }
+
+        // ============================================
+        // TAB SWITCHING
+        // ============================================
+        function switchTab(page, tabName) {
+            // Update tab buttons
+            const tabsHeader = document.querySelector(`#${page}-page .tabs-header`);
+            tabsHeader.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll(`#${page}-page .tab-content`).forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${page}-${tabName}-tab`).classList.add('active');
+        }
+
+        // ============================================
+        // RENDER FUNCTIONS - COLORS
+        // ============================================
+        function renderColorRow(token) {
+            const isAlpha = isAlphaColor(token.value);
+            const isWhite = token.value.toLowerCase() === '#ffffff';
+
+            let previewHtml;
+            if (isAlpha) {
+                previewHtml = `
+                    <div class="color-preview checkerboard">
+                        <div class="color-preview-inner" style="background-color: ${token.value};"></div>
+                    </div>
+                `;
+            } else {
+                const borderStyle = isWhite ? 'border: 1px solid var(--cds-border-subtle);' : '';
+                previewHtml = `<div class="color-preview" style="background-color: ${token.value}; ${borderStyle}"></div>`;
+            }
+
+            return `
+                <tr>
+                    <td>${previewHtml}</td>
+                    <td><span class="token-name">${token.name}</span></td>
+                    <td><code class="css-variable">--${token.name}</code></td>
+                    <td><span class="token-value hex-value">${token.value}</span></td>
+                    <td><button class="copy-btn" onclick="copyToClipboard('${token.value}', this)">Copy</button></td>
+                </tr>
+            `;
+        }
+
+        function renderColorSection(category, tokens) {
+            return `
+                <section class="token-section" id="color-${category}">
+                    <div class="section-header">
+                        <h2 class="section-title">${category}</h2>
+                        <span class="section-badge">${tokens.length} tokens</span>
+                    </div>
+                    <table class="token-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px;">Preview</th>
+                                <th>Token Name</th>
+                                <th>CSS Variable</th>
+                                <th>Value</th>
+                                <th style="width: 100px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tokens.map(renderColorRow).join('')}
+                        </tbody>
+                    </table>
+                </section>
+            `;
+        }
+
+        function renderOverviewStats(tokens) {
+            const groups = groupTokens(tokens);
+            const totalTokens = Object.keys(tokens).length;
+            const totalCategories = Object.keys(groups).length;
+
+            const statsHtml = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalTokens}</div>
+                    <div class="stat-label">Total Color Tokens</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalCategories}</div>
+                    <div class="stat-label">Color Families</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Shade Levels</div>
+                </div>
+            `;
+
+            document.getElementById('overviewStats').innerHTML = statsHtml;
+        }
+
+        function renderOverviewPalette(tokens) {
+            const groups = groupTokens(tokens);
+            const sortedCategories = sortCategories(groups, colorConfig);
+
+            const paletteHtml = sortedCategories.map(category => {
+                const repColor = getRepresentativeColor(category, groups[category], colorConfig);
+                const isSpecial = category === 'primary';
+
+                let style = `background: ${repColor};`;
+                if (isSpecial) {
+                    style = 'background: linear-gradient(135deg, #000 50%, #fff 50%);';
+                }
+
+                return `<div class="palette-swatch" style="${style}" title="${category}"></div>`;
+            }).join('');
+
+            document.getElementById('overviewPalettePreview').innerHTML = paletteHtml;
+        }
+
+        function renderColorsPage(tokens) {
+            loadedColorTokens = tokens;
+            const groups = groupTokens(tokens);
+            const sortedCategories = sortCategories(groups, colorConfig);
+
+            // Render overview
+            renderOverviewStats(tokens);
+            renderOverviewPalette(tokens);
+
+            // Render usages (token tables)
+            const container = document.getElementById('colorsSections');
+            container.innerHTML = sortedCategories
+                .map(category => renderColorSection(category, groups[category]))
+                .join('');
+
+            // Render code examples
+            renderCodeExamples(tokens);
+        }
+
+        // ============================================
+        // CODE EXAMPLES (Simplified)
+        // ============================================
+        function renderCodeExamples(tokens) {
+            // CSS Example
+            const cssCode = `<span class="code-comment">/* Example: Using color tokens as CSS variables */</span>
+<span class="code-keyword">:root</span> {
+  <span class="code-comment">/* Primary Colors */</span>
+  <span class="code-property">--turquoise-500</span>: <span class="code-value">#00bbcb</span>;
+  <span class="code-property">--turquoise-600</span>: <span class="code-value">#00abb9</span>;
+
+  <span class="code-comment">/* Neutral Colors */</span>
+  <span class="code-property">--gray-100</span>: <span class="code-value">#f4f4f5</span>;
+  <span class="code-property">--gray-900</span>: <span class="code-value">#18181b</span>;
+
+  <span class="code-comment">/* Semantic Colors */</span>
+  <span class="code-property">--red-500</span>: <span class="code-value">#ef4444</span>;
+  <span class="code-property">--green-500</span>: <span class="code-value">#22c55e</span>;
+}
+
+<span class="code-comment">/* Usage in components */</span>
+<span class="code-keyword">.button-primary</span> {
+  <span class="code-property">background-color</span>: <span class="code-keyword">var</span>(<span class="code-value">--turquoise-500</span>);
+  <span class="code-property">color</span>: <span class="code-keyword">var</span>(<span class="code-value">--primary-white</span>);
+}
+
+<span class="code-keyword">.button-primary:hover</span> {
+  <span class="code-property">background-color</span>: <span class="code-keyword">var</span>(<span class="code-value">--turquoise-600</span>);
+}`;
+
+            // iOS Swift Example
+            const iosCode = `<span class="code-keyword">import</span> <span class="code-type">UIKit</span>
+
+<span class="code-comment">// Example: Color extension for design system tokens</span>
+<span class="code-keyword">extension</span> <span class="code-type">UIColor</span> {
+    <span class="code-keyword">struct</span> <span class="code-type">Primitives</span> {
+        <span class="code-comment">// Primary Colors</span>
+        <span class="code-keyword">static let</span> <span class="code-property">turquoise500</span> = <span class="code-type">UIColor</span>(
+            red: <span class="code-number">0.000</span>,
+            green: <span class="code-number">0.733</span>,
+            blue: <span class="code-number">0.796</span>,
+            alpha: <span class="code-number">1.000</span>
+        )
+
+        <span class="code-comment">// Neutral Colors</span>
+        <span class="code-keyword">static let</span> <span class="code-property">gray100</span> = <span class="code-type">UIColor</span>(
+            red: <span class="code-number">0.957</span>,
+            green: <span class="code-number">0.957</span>,
+            blue: <span class="code-number">0.961</span>,
+            alpha: <span class="code-number">1.000</span>
+        )
+    }
+}
+
+<span class="code-comment">// Usage</span>
+<span class="code-keyword">let</span> <span class="code-property">button</span> = <span class="code-type">UIButton</span>()
+<span class="code-property">button</span>.backgroundColor = <span class="code-type">UIColor</span>.<span class="code-type">Primitives</span>.<span class="code-property">turquoise500</span>`;
+
+            // Android XML Example
+            const androidCode = `<span class="code-keyword">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="code-comment">&lt;!-- Example: Color resources for design system tokens --&gt;</span>
+<span class="code-keyword">&lt;resources&gt;</span>
+    <span class="code-comment">&lt;!-- Primary Colors --&gt;</span>
+    <span class="code-keyword">&lt;color</span> <span class="code-property">name</span>=<span class="code-string">"turquoise_500"</span><span class="code-keyword">&gt;</span><span class="code-value">#00BBCB</span><span class="code-keyword">&lt;/color&gt;</span>
+    <span class="code-keyword">&lt;color</span> <span class="code-property">name</span>=<span class="code-string">"turquoise_600"</span><span class="code-keyword">&gt;</span><span class="code-value">#00ABB9</span><span class="code-keyword">&lt;/color&gt;</span>
+
+    <span class="code-comment">&lt;!-- Neutral Colors --&gt;</span>
+    <span class="code-keyword">&lt;color</span> <span class="code-property">name</span>=<span class="code-string">"gray_100"</span><span class="code-keyword">&gt;</span><span class="code-value">#F4F4F5</span><span class="code-keyword">&lt;/color&gt;</span>
+    <span class="code-keyword">&lt;color</span> <span class="code-property">name</span>=<span class="code-string">"gray_900"</span><span class="code-keyword">&gt;</span><span class="code-value">#18181B</span><span class="code-keyword">&lt;/color&gt;</span>
+
+    <span class="code-comment">&lt;!-- Semantic Colors --&gt;</span>
+    <span class="code-keyword">&lt;color</span> <span class="code-property">name</span>=<span class="code-string">"red_500"</span><span class="code-keyword">&gt;</span><span class="code-value">#EF4444</span><span class="code-keyword">&lt;/color&gt;</span>
+    <span class="code-keyword">&lt;color</span> <span class="code-property">name</span>=<span class="code-string">"green_500"</span><span class="code-keyword">&gt;</span><span class="code-value">#22C55E</span><span class="code-keyword">&lt;/color&gt;</span>
+<span class="code-keyword">&lt;/resources&gt;</span>
+
+<span class="code-comment">&lt;!-- Usage in layout XML --&gt;</span>
+<span class="code-keyword">&lt;Button</span>
+    <span class="code-property">android:background</span>=<span class="code-string">"@color/turquoise_500"</span>
+    <span class="code-property">android:textColor</span>=<span class="code-string">"@color/primary_white"</span> <span class="code-keyword">/&gt;</span>`;
+
+            document.getElementById('cssCode').innerHTML = cssCode;
+            document.getElementById('iosCode').innerHTML = iosCode;
+            document.getElementById('androidCode').innerHTML = androidCode;
+        }
+
+        // ============================================
+        // PAGE NAVIGATION
+        // ============================================
+        function showPage(pageName) {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${pageName}`) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update page sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(`${pageName}-page`).classList.add('active');
+
+            // Prevent default link behavior
+            event.preventDefault();
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        function copyCodeBlock(codeId, button) {
+            const codeElement = document.getElementById(codeId);
+            // Get text content without HTML tags
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = codeElement.innerHTML;
+            const plainText = tempDiv.textContent || tempDiv.innerText;
+
+            navigator.clipboard.writeText(plainText).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.classList.add('copied');
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        function downloadLayoutJSON() {
+            // Create the JSON structure matching the original format
+            const jsonData = {
+                global: loadedLayoutTokens
+            };
+
+            const jsonString = JSON.stringify(jsonData, null, '\t');
+            const blob = new Blob([jsonString], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Layout Primitives.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // ============================================
+        // THEME SELECTOR
+        // ============================================
+        function setTheme(themeName) {
+            const html = document.documentElement;
+
+            // Update HTML attribute
+            html.setAttribute('data-theme', themeName);
+
+            // Update theme option buttons
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+                if (option.getAttribute('data-theme') === themeName) {
+                    option.classList.add('active');
+                }
+            });
+
+            // Save preference
+            localStorage.setItem('theme', themeName);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            setTheme(savedTheme);
+        }
+
+        // ============================================
+        // LAYOUT CONFIGURATION
+        // ============================================
+        const layoutConfig = {
+            'breakpoints': { order: 1, label: 'Breakpoints', unit: 'px' },
+            'count': { order: 2, label: 'Grid Columns', unit: '' },
+            'width': { order: 3, label: 'Column Width', unit: 'px' },
+            'gutter': { order: 4, label: 'Gutter', unit: 'px' },
+            'margin': { order: 5, label: 'Margin', unit: 'px' },
+            'padding': { order: 6, label: 'Padding', unit: 'px' }
+        };
+
+        const embeddedLayoutTokens = {
+            "breakpoints-1920": 1920,
+            "breakpoints-1440": 1440,
+            "breakpoints-1080": 1080,
+            "breakpoints-700": 700,
+            "breakpoints-480": 480,
+            "breakpoints-430": 430,
+            "breakpoints-412": 412,
+            "count-2": 2,
+            "count-4": 4,
+            "count-6": 6,
+            "count-12": 12,
+            "width-94": 94,
+            "width-100": 100,
+            "width-140": 140,
+            "gutter-32": 32,
+            "gutter-8": 8,
+            "margin-140": 140,
+            "margin-16": 16,
+            "padding-2": 2,
+            "padding-4": 4,
+            "padding-6": 6,
+            "padding-8": 8,
+            "padding-12": 12,
+            "padding-14": 14,
+            "padding-16": 16,
+            "padding-20": 20,
+            "padding-24": 24,
+            "padding-28": 28,
+            "padding-32": 32,
+            "padding-40": 40,
+            "padding-48": 48,
+            "padding-7": 7,
+            "padding-36": 36,
+            "padding-0": 0,
+            "padding-11": 11,
+            "padding-3": 3,
+            "padding-10": 10
+        };
+
+        let loadedLayoutTokens = {};
+
+        // ============================================
+        // RENDER FUNCTIONS - LAYOUT
+        // ============================================
+        function renderLayoutRow(token, config) {
+            const unit = config.unit || 'px';
+            const displayValue = unit ? `${token.value}${unit}` : token.value;
+
+            // Visual preview for spacing tokens
+            let previewHtml = '';
+            if (token.category === 'padding' || token.category === 'margin' || token.category === 'gutter') {
+                const width = Math.min(Math.max(token.value, 4), 100);
+                previewHtml = `<div class="spacing-preview" style="width: ${width}px;"></div>`;
+            } else if (token.category === 'breakpoints') {
+                const maxWidth = 200;
+                const width = (token.value / 1920) * maxWidth;
+                previewHtml = `<div class="spacing-preview" style="width: ${width}px;"></div>`;
+            } else if (token.category === 'count') {
+                previewHtml = `<span style="font-size: 18px; font-weight: 600; color: var(--cds-interactive);">${token.value}</span>`;
+            } else if (token.category === 'width') {
+                const width = Math.min(token.value, 140);
+                previewHtml = `<div class="spacing-preview" style="width: ${width}px;"></div>`;
+            }
+
+            return `
+                <tr>
+                    <td>${previewHtml}</td>
+                    <td><span class="token-name">${token.name}</span></td>
+                    <td><code class="css-variable">--${token.name}</code></td>
+                    <td><span class="token-value">${displayValue}</span></td>
+                    <td><button class="copy-btn" onclick="copyToClipboard('${displayValue}', this)">Copy</button></td>
+                </tr>
+            `;
+        }
+
+        function renderLayoutSection(category, tokens, config) {
+            const categoryConfig = config[category] || { label: category, unit: 'px' };
+            return `
+                <section class="token-section" id="layout-${category}">
+                    <div class="section-header">
+                        <h2 class="section-title">${categoryConfig.label}</h2>
+                        <span class="section-badge">${tokens.length} tokens</span>
+                    </div>
+                    <table class="token-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">Preview</th>
+                                <th>Token Name</th>
+                                <th>CSS Variable</th>
+                                <th>Value</th>
+                                <th style="width: 100px;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${tokens.map(t => renderLayoutRow(t, categoryConfig)).join('')}
+                        </tbody>
+                    </table>
+                </section>
+            `;
+        }
+
+        function renderLayoutOverviewStats(tokens) {
+            const groups = groupTokens(tokens);
+            const totalTokens = Object.keys(tokens).length;
+            const breakpointCount = groups['breakpoints']?.length || 0;
+            const paddingCount = groups['padding']?.length || 0;
+
+            const statsHtml = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalTokens}</div>
+                    <div class="stat-label">Total Layout Tokens</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${breakpointCount}</div>
+                    <div class="stat-label">Breakpoints</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${paddingCount}</div>
+                    <div class="stat-label">Padding Values</div>
+                </div>
+            `;
+
+            document.getElementById('layoutStats').innerHTML = statsHtml;
+        }
+
+        function renderLayoutBreakpointsPreview(tokens) {
+            const groups = groupTokens(tokens);
+            const breakpoints = groups['breakpoints'] || [];
+
+            // Sort by value descending
+            const sorted = [...breakpoints].sort((a, b) => b.value - a.value);
+
+            const tableHtml = `
+                <table class="token-table" style="margin-top: 16px;">
+                    <thead>
+                        <tr>
+                            <th>Token Name</th>
+                            <th>CSS Variable</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sorted.map(bp => `
+                            <tr>
+                                <td><span class="token-name">${bp.name}</span></td>
+                                <td><code class="css-variable">--${bp.name}</code></td>
+                                <td><span class="token-value">${bp.value}px</span></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            document.getElementById('layoutBreakpointsPreview').innerHTML = tableHtml;
+        }
+
+        function renderLayoutCodeExamples() {
+            // CSS Example
+            const cssCode = `<span class="code-comment">/* Example: Using layout tokens as CSS variables */</span>
+<span class="code-keyword">:root</span> {
+  <span class="code-comment">/* Breakpoints */</span>
+  <span class="code-property">--breakpoints-1920</span>: <span class="code-number">1920px</span>;
+  <span class="code-property">--breakpoints-1440</span>: <span class="code-number">1440px</span>;
+  <span class="code-property">--breakpoints-1080</span>: <span class="code-number">1080px</span>;
+  <span class="code-property">--breakpoints-700</span>: <span class="code-number">700px</span>;
+
+  <span class="code-comment">/* Grid */</span>
+  <span class="code-property">--gutter-32</span>: <span class="code-number">32px</span>;
+  <span class="code-property">--margin-140</span>: <span class="code-number">140px</span>;
+
+  <span class="code-comment">/* Spacing */</span>
+  <span class="code-property">--padding-16</span>: <span class="code-number">16px</span>;
+  <span class="code-property">--padding-24</span>: <span class="code-number">24px</span>;
+}
+
+<span class="code-comment">/* Usage with media queries */</span>
+<span class="code-keyword">@media</span> (max-width: <span class="code-keyword">var</span>(<span class="code-value">--breakpoints-1080</span>)) {
+  <span class="code-keyword">.container</span> {
+    <span class="code-property">padding</span>: <span class="code-keyword">var</span>(<span class="code-value">--padding-16</span>);
+  }
+}`;
+
+            // iOS Swift Example
+            const iosCode = `<span class="code-keyword">import</span> <span class="code-type">UIKit</span>
+
+<span class="code-comment">// Example: Layout constants for design system</span>
+<span class="code-keyword">struct</span> <span class="code-type">Layout</span> {
+    <span class="code-keyword">struct</span> <span class="code-type">Breakpoints</span> {
+        <span class="code-keyword">static let</span> <span class="code-property">desktop</span>: <span class="code-type">CGFloat</span> = <span class="code-number">1920</span>
+        <span class="code-keyword">static let</span> <span class="code-property">laptop</span>: <span class="code-type">CGFloat</span> = <span class="code-number">1440</span>
+        <span class="code-keyword">static let</span> <span class="code-property">tablet</span>: <span class="code-type">CGFloat</span> = <span class="code-number">1080</span>
+        <span class="code-keyword">static let</span> <span class="code-property">mobile</span>: <span class="code-type">CGFloat</span> = <span class="code-number">700</span>
+    }
+
+    <span class="code-keyword">struct</span> <span class="code-type">Padding</span> {
+        <span class="code-keyword">static let</span> <span class="code-property">small</span>: <span class="code-type">CGFloat</span> = <span class="code-number">8</span>
+        <span class="code-keyword">static let</span> <span class="code-property">medium</span>: <span class="code-type">CGFloat</span> = <span class="code-number">16</span>
+        <span class="code-keyword">static let</span> <span class="code-property">large</span>: <span class="code-type">CGFloat</span> = <span class="code-number">24</span>
+    }
+}`;
+
+            // Android XML Example
+            const androidCode = `<span class="code-keyword">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="code-comment">&lt;!-- Example: Dimension resources for layout tokens --&gt;</span>
+<span class="code-keyword">&lt;resources&gt;</span>
+    <span class="code-comment">&lt;!-- Breakpoints --&gt;</span>
+    <span class="code-keyword">&lt;dimen</span> <span class="code-property">name</span>=<span class="code-string">"breakpoint_desktop"</span><span class="code-keyword">&gt;</span><span class="code-value">1920dp</span><span class="code-keyword">&lt;/dimen&gt;</span>
+    <span class="code-keyword">&lt;dimen</span> <span class="code-property">name</span>=<span class="code-string">"breakpoint_tablet"</span><span class="code-keyword">&gt;</span><span class="code-value">1080dp</span><span class="code-keyword">&lt;/dimen&gt;</span>
+
+    <span class="code-comment">&lt;!-- Grid --&gt;</span>
+    <span class="code-keyword">&lt;dimen</span> <span class="code-property">name</span>=<span class="code-string">"gutter_32"</span><span class="code-keyword">&gt;</span><span class="code-value">32dp</span><span class="code-keyword">&lt;/dimen&gt;</span>
+    <span class="code-keyword">&lt;dimen</span> <span class="code-property">name</span>=<span class="code-string">"margin_140"</span><span class="code-keyword">&gt;</span><span class="code-value">140dp</span><span class="code-keyword">&lt;/dimen&gt;</span>
+
+    <span class="code-comment">&lt;!-- Padding --&gt;</span>
+    <span class="code-keyword">&lt;dimen</span> <span class="code-property">name</span>=<span class="code-string">"padding_16"</span><span class="code-keyword">&gt;</span><span class="code-value">16dp</span><span class="code-keyword">&lt;/dimen&gt;</span>
+    <span class="code-keyword">&lt;dimen</span> <span class="code-property">name</span>=<span class="code-string">"padding_24"</span><span class="code-keyword">&gt;</span><span class="code-value">24dp</span><span class="code-keyword">&lt;/dimen&gt;</span>
+<span class="code-keyword">&lt;/resources&gt;</span>`;
+
+            document.getElementById('layoutCssCode').innerHTML = cssCode;
+            document.getElementById('layoutIosCode').innerHTML = iosCode;
+            document.getElementById('layoutAndroidCode').innerHTML = androidCode;
+        }
+
+        function renderLayoutPage(tokens) {
+            loadedLayoutTokens = tokens;
+            const groups = groupTokens(tokens);
+            const sortedCategories = Object.keys(groups).sort((a, b) => {
+                const orderA = layoutConfig[a]?.order || 999;
+                const orderB = layoutConfig[b]?.order || 999;
+                return orderA - orderB;
+            });
+
+            // Render overview
+            renderLayoutOverviewStats(tokens);
+            renderLayoutBreakpointsPreview(tokens);
+
+            // Render usages (token tables)
+            const container = document.getElementById('layoutSections');
+            container.innerHTML = sortedCategories
+                .map(category => renderLayoutSection(category, groups[category], layoutConfig))
+                .join('');
+
+            // Render code examples
+            renderLayoutCodeExamples();
+        }
+
+        // ============================================
+        // LOAD DATA
+        // ============================================
+        async function loadColorTokens() {
+            try {
+                const response = await fetch('Color%20Premitives.json');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                return data.global || data;
+            } catch (error) {
+                console.error('Error loading color tokens:', error);
+                return embeddedColorTokens;
+            }
+        }
+
+        async function loadLayoutTokens() {
+            try {
+                const response = await fetch('Layout%20Primitives.json');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                // Handle the nested JSON string format
+                const parsed = typeof data === 'string' ? JSON.parse(data) : data;
+                return parsed.global || parsed;
+            } catch (error) {
+                console.error('Error loading layout tokens:', error);
+                return embeddedLayoutTokens;
+            }
+        }
+
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        async function init() {
+            // Initialize theme
+            initTheme();
+
+            // Load and render colors
+            const colorTokens = await loadColorTokens();
+            renderColorsPage(colorTokens);
+
+            // Load and render layout
+            const layoutTokens = await loadLayoutTokens();
+            renderLayoutPage(layoutTokens);
+        }
+
+        init();
+    </script>
+</body>
+</html>
